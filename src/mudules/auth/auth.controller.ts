@@ -1,64 +1,28 @@
 import type { Request, Response } from "express"
-import { authService } from "./auth.service";
-import sendResponse from "../../utils/sendResponse";
+import { authService } from "./auth.service.js";
+import sendResponse from "../../utils/sendResponse.js";
 
-const logonUser = async (req: Request, res: Response) => {
-    try {
-        const result = await authService.loginUserDB(req.body)
-        const { refreshToken } = result;
-
-        res.cookie('refreshToken', refreshToken, {
-            secure: false, // locally http and live https true
-            httpOnly: true,
-            sameSite: "lax",
-            path: "/",
-            domain: "localhost"
-        })
-        res.status(200).json({
-            success: true,
-            message: "user Login Fullyucess",
-            data: result
-        });
-    } catch (error: any) {
-        res.status(500).json({
-            success: false,
-            message: error?.message,
-            error: error
-        });
-    }
+const signupUser = async (req: Request, res: Response) => {
+    const result = await authService.signupUserIntoDB(req.body);
+    sendResponse(res, {
+        statusCode: 201,
+        success: true,
+        message: "User registered successfully",
+        data: result,
+    });
 }
 
-const refreshToken = async (req: Request, res: Response) => {
-    try {
-        const result = await authService.refreshToken(req.cookies.refreshToken)
-        // res.status(200).json({
-        //     success: true,
-        //     message: "access token generated successfully",
-        //     data: result
-        // });
-        sendResponse(res, {
-            statusCode: 200,
-            success: true,
-            message: "access token generated successfully",
-            data: result
-        })
-    } catch (error: any) {
-        // res.status(500).json({
-        //     success: false,
-        //     message: error?.message,
-        //     error: error
-        // });
-
-        sendResponse(res, {
-            statusCode: 500,
-            success: false,
-            message: error?.message,
-            error: error
-        })
-    }
+const loginUser = async (req: Request, res: Response) => {
+    const result = await authService.loginUserDB(req.body);
+    sendResponse(res, {
+        statusCode: 200,
+        success: true,
+        message: "Login successful",
+        data: result,
+    });
 }
 
 export const AuthController = {
-    logonUser,
-    refreshToken
+    signupUser,
+    loginUser,
 }
