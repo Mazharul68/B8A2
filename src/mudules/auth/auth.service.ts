@@ -35,7 +35,6 @@ const loginUserDB = async (payload: TLoginPayload) => {
     `, [email]);
     const user = result.rows[0];
 
-    // Same message for unknown email and wrong password.
     const matchPassword = user ? await bcrypt.compare(password, user.password) : false;
     if (!user || !matchPassword) {
         throw new AppError(401, "Invalid email or password");

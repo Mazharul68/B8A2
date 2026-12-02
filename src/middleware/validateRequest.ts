@@ -6,10 +6,6 @@ type TRequestSchemas = {
     params?: ZodType
     query?: ZodType
 }
-
-// Validates path params, query and body. The parsed (trimmed / transformed)
-// body replaces req.body; params and query are read-only getters in Express 5,
-// so they are only validated.
 const validateRequest = (schemas: TRequestSchemas) => {
     return async (req: Request, _res: Response, next: NextFunction) => {
         if (schemas.params) {

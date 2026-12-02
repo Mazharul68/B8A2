@@ -5,7 +5,6 @@ import { pool } from "../db/index.js";
 import { ROLES, type Role } from "../types/index.js";
 import AppError from "../utils/AppError.js";
 
-// Accepts both "Authorization: Bearer <token>" and "Authorization: <token>".
 const extractToken = (header: string | undefined): string | null => {
     if (!header) return null;
     const value = header.trim();
@@ -53,8 +52,6 @@ const auth = (...roles: Role[]) => {
         next();
     }
 }
-
-// Returns the authenticated user set by the auth middleware.
 export const getAuthUser = (req: Request) => {
     if (!req.user) {
         throw new AppError(401, "Unauthorized access");

@@ -10,7 +10,6 @@ const hasEventStarted = (date: Date) => new Date(date).getTime() <= Date.now();
 
 const createBookingIntoDB = async (userId: number, payload: TCreateBookingPayload) => {
     const { event_id, tickets_booked } = payload;
-    console.log(payload);
 
     return withTransaction(async (client) => {
         // Lock the event row so concurrent bookings cannot oversell seats.
@@ -19,8 +18,6 @@ const createBookingIntoDB = async (userId: number, payload: TCreateBookingPayloa
             FROM events WHERE id = $1 FOR UPDATE
         `, [event_id]);
         const event = eventResult.rows[0];
-        console.log(userId);
-
         if (!event) {
             throw new AppError(404, "Event not found");
         }

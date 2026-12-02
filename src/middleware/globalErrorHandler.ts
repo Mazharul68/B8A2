@@ -14,7 +14,6 @@ export const formatZodErrors = (error: ZodError): TErrorDetail[] =>
         message: issue.message,
     }));
 
-// PostgreSQL error codes that are caused by bad client input.
 const PG_BAD_REQUEST_CODES: Record<string, string> = {
     "22001": "Value is too long",
     "22003": "Numeric value is out of range",
